@@ -2,6 +2,7 @@
 using Microsoft.Data.Sqlite;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Text;
 
 namespace GA3018_Term_Project.Repository
@@ -87,11 +88,11 @@ namespace GA3018_Term_Project.Repository
         private static void Insert(SqliteConnection conn, Source s)
         {
             using SqliteCommand cmd = new(
-                "INSERT INTO Sources (Name, Type, Description, ImageUrl) VALUES (@name, @Type, @Description, @imageUrl);",
+                "INSERT INTO Sources (Name, Type, Description, ImageUrl) VALUES (@name, @type, @description, @imageUrl);",
                 conn);
             cmd.Parameters.AddWithValue("@name", s.Name);
-            cmd.Parameters.AddWithValue("@type", s.Type);
-            cmd.Parameters.AddWithValue("@description", s.Description);
+            cmd.Parameters.AddWithValue("@type", (object?)s.Type ?? SourceType.None);
+            cmd.Parameters.AddWithValue("@description", (object?)s.Description ?? "설명");
             cmd.Parameters.AddWithValue("@imageUrl", (object?)s.ImageUrl ?? DBNull.Value);
             cmd.ExecuteNonQuery();
         }

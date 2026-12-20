@@ -17,7 +17,7 @@
             ItemsSource="{Binding SourceTypes}" 
             SelectedItem="{Binding Type, Mode=TwoWay}" />
         <TextBlock Text="설명" Margin="0,8,0,0" />
-        <TextBox Text="{Binding Model, UpdateSourceTrigger=PropertyChanged}" />
+        <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" />
         <TextBlock Text="이미지 주소" Margin="0,8,0,0" />
         <TextBox Text="{Binding ImageUrl, UpdateSourceTrigger=PropertyChanged}" />
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">

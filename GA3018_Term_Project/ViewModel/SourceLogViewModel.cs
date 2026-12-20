@@ -20,7 +20,7 @@ namespace GA3018_Term_Project.ViewModel
         private SourceType _type = SourceType.None;
 
         [ObservableProperty]
-        private string _description = "설명";
+        private string _description = "";
 
         [ObservableProperty]
         private string _imageUrl = "";
@@ -29,7 +29,7 @@ namespace GA3018_Term_Project.ViewModel
         public event Action<bool>? CloseRequested;
 
         private bool CanOk() =>
-        !string.IsNullOrWhiteSpace(Name) && !Enum.IsDefined(Type);
+        !string.IsNullOrWhiteSpace(Name) && Enum.IsDefined(Type);
 
         // CanOk가 true일 때만 확인 버튼 활성화
         [RelayCommand(CanExecute = nameof(CanOk))]

@@ -22,7 +22,7 @@ namespace GA3018_Term_Project
         {
             InitializeComponent();
 
-            DataContext = new SourceViewModel(new SqlSourceRepository(), () => {
+            DataContext = new SourceViewModel(new EfSourceRepository(), () => {
                 var viewModel = new SourceLogViewModel();
                 var dialog = new SourceDlg(viewModel) { Owner = this };
                 return dialog.ShowDialog() == true ? viewModel.Result : null;
